@@ -1,0 +1,70 @@
+name: IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: |
+          xcode-select -p || true
+          xcodebuild -version || true
+
+      - name: Build for iPhone (unsigned)
+        env:
+          SYMROOT: ${{ github.workspace }}/out/build
+          OBJROOT: ${{ github.workspace }}/out/obj
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Afiat.xcodeproj \
+            -target Afiat \
+            -configuration Release \
+            -sdk iphoneos \
+            IPHONEOS_DEPLOYMENT_TARGET=18.0 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package the IPA
+        run: |
+          APP="out/build/Release-iphoneos/Afiat.app"
+          ls -la "$APP"
+          rm -rf out/ipa && mkdir -p out/ipa/Payload
+          cp -R "$APP" out/ipa/Payload/
+          cd out/ipa
+          zip -qry Afiat.ipa Payload
+          ls -lh Afiat.ipa
+
+      - name: Publish the IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="ipa-$(echo "$GITHUB_SHA" | cut -c1-7)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/ipa/Afiat.ipa --clobber
+          else
+            gh release create "$tag" out/ipa/Afiat.ipa \
+              --title "Afiat IPA $tag" \
+              --notes "Unsigned Afiat.ipa for Sideloadly. Download it, then sign it with your own Apple ID."
+          fi
+          echo "### Afiat.ipa" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/Afiat.ipa" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the IPA as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Afiat-ipa
+          path: out/ipa/Afiat.ipa
+          if-no-files-found: ignore

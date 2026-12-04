@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		439F8C3C0C9B850A4AB8F159 /* AfiatWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7AB3DF76BBDEB20EF4816C3 /* AfiatWidgets.swift */; };
+		60D5844899597246780DD6D0 /* AfiatWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = D4422D8A2FBCFC554C65E5D4 /* AfiatWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		0A0000000000000000000021 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,16 +26,42 @@
 			remoteGlobalIDString = 0A0000000000000000000006;
 			remoteInfo = Afiat;
 		};
+		17DF4E5270934674111DA567 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E50C9A6572A17EFA4B1E2A18;
+			remoteInfo = AfiatWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		224906DAC0DDCF4DA37C0004 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				60D5844899597246780DD6D0 /* AfiatWidgets.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0A0000000000000000000003 /* Afiat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Afiat.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000023 /* AfiatTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AfiatTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000033 /* AfiatUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AfiatUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		57DCF0B1D8F94CB2212A3719 /* AfiatWidgets.entitlements */ = {isa = PBXFileReference; explicitFileType = text.plist.entitlements; lastKnownFileType = text.plist.entitlements; name = AfiatWidgets.entitlements; path = AfiatWidgets.entitlements; sourceTree = "<group>"; };
+		C2DC0EF2EC4F7AE07C69D39A /* Afiat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = Afiat.entitlements; path = Afiat/Afiat.entitlements; sourceTree = "<group>"; };
+		D4422D8A2FBCFC554C65E5D4 /* AfiatWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; name = AfiatWidgets.appex; path = AfiatWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7AB3DF76BBDEB20EF4816C3 /* AfiatWidgets.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; lastKnownFileType = sourcecode.swift; name = AfiatWidgets.swift; path = AfiatWidgets.swift; sourceTree = "<group>"; };
+		E9D61AB72711955FEA028D00 /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist; lastKnownFileType = text.plist.xml; name = Info.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		0A0000000000000000000011 /* Exceptions for "Afiat" folder in "Afiat" target */ = {
+		0A0000000000000000000011 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -43,7 +74,7 @@
 		0A0000000000000000000005 /* Afiat */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				0A0000000000000000000011 /* Exceptions for "Afiat" folder in "Afiat" target */,
+				0A0000000000000000000011 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
 			);
 			path = Afiat;
 			sourceTree = "<group>";
@@ -82,6 +113,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9FE3A8B9AD15882C27ABE4E5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -92,6 +130,8 @@
 				0A0000000000000000000025 /* AfiatTests */,
 				0A0000000000000000000035 /* AfiatUITests */,
 				0A0000000000000000000004 /* Products */,
+				1CCBA88F8B0F360AC0761E34 /* AfiatWidgets */,
+				C2DC0EF2EC4F7AE07C69D39A /* Afiat.entitlements */,
 			);
 			sourceTree = "<group>";
 		};
@@ -101,8 +141,20 @@
 				0A0000000000000000000003 /* Afiat.app */,
 				0A0000000000000000000023 /* AfiatTests.xctest */,
 				0A0000000000000000000033 /* AfiatUITests.xctest */,
+				D4422D8A2FBCFC554C65E5D4 /* AfiatWidgets.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		1CCBA88F8B0F360AC0761E34 /* AfiatWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				E7AB3DF76BBDEB20EF4816C3 /* AfiatWidgets.swift */,
+				E9D61AB72711955FEA028D00 /* Info.plist */,
+				57DCF0B1D8F94CB2212A3719 /* AfiatWidgets.entitlements */,
+			);
+			name = AfiatWidgets;
+			path = AfiatWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -115,10 +167,12 @@
 				0A0000000000000000000007 /* Sources */,
 				0A0000000000000000000008 /* Frameworks */,
 				0A0000000000000000000009 /* Resources */,
+				224906DAC0DDCF4DA37C0004 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				3620B8C8D7198F9ABD7AC152 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0A0000000000000000000005 /* Afiat */,
@@ -176,6 +230,25 @@
 			productReference = 0A0000000000000000000033 /* AfiatUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		E50C9A6572A17EFA4B1E2A18 /* AfiatWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 096291B78D38B7C8878C0475 /* Build configuration list for PBXNativeTarget "AfiatWidgets" */;
+			buildPhases = (
+				6E3AB955244AAA74158DB1D0 /* Sources */,
+				9FE3A8B9AD15882C27ABE4E5 /* Frameworks */,
+				C3CC1156C8D4163F8B9E775C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AfiatWidgets;
+			packageProductDependencies = (
+			);
+			productName = AfiatWidgets;
+			productReference = D4422D8A2FBCFC554C65E5D4 /* AfiatWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -216,6 +289,7 @@
 				0A0000000000000000000006 /* Afiat */,
 				0A0000000000000000000026 /* AfiatTests */,
 				0A0000000000000000000036 /* AfiatUITests */,
+				E50C9A6572A17EFA4B1E2A18 /* AfiatWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -236,6 +310,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		0A0000000000000000000039 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C3CC1156C8D4163F8B9E775C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -266,6 +347,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6E3AB955244AAA74158DB1D0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				439F8C3C0C9B850A4AB8F159 /* AfiatWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -278,6 +367,12 @@
 			isa = PBXTargetDependency;
 			target = 0A0000000000000000000006 /* Afiat */;
 			targetProxy = 0A0000000000000000000031 /* PBXContainerItemProxy */;
+		};
+		3620B8C8D7198F9ABD7AC152 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = AfiatWidgets;
+			target = E50C9A6572A17EFA4B1E2A18 /* AfiatWidgets */;
+			targetProxy = 17DF4E5270934674111DA567 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -406,6 +501,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Afiat/Afiat.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -439,6 +535,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Afiat/Afiat.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -537,9 +634,78 @@
 			};
 			name = Release;
 		};
+		B83C48D26175FECFCC7AB8B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = AfiatWidgets/AfiatWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AfiatWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.organizationName.Afiat.afiatwidgets;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = AfiatWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C8E6C4DC3AE3559FEA36E211 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = AfiatWidgets/AfiatWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AfiatWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.organizationName.Afiat.afiatwidgets;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = AfiatWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		096291B78D38B7C8878C0475 /* Build configuration list for PBXNativeTarget "AfiatWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B83C48D26175FECFCC7AB8B6 /* Debug */,
+				C8E6C4DC3AE3559FEA36E211 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		0A000000000000000000000A /* Build configuration list for PBXProject "Afiat" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
