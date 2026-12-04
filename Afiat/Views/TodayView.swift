@@ -101,7 +101,7 @@ struct TodayView: View {
         let rows = chunk(kinds)
 
         return VStack(spacing: 12) {
-            ForEach(rows.indices, id: \.self) { rowIndex in
+            ForEach(0..<rows.count, id: \.self) { rowIndex in
                 HStack(spacing: 12) {
                     ForEach(rows[rowIndex], id: \.self) { kind in
                         WidgetBox(kind: kind) {
@@ -626,7 +626,7 @@ struct RecordsSheet: View {
                 if records.isEmpty {
                     Subtitle(text: "هنوز ستی با وزن و تکرار ثبت نشده.")
                 } else {
-                    ForEach(records.indices, id: \.self) { index in
+                    ForEach(0..<records.count, id: \.self) { index in
                         HStack {
                             Text(records[index].name)
                                 .font(.fa(12))

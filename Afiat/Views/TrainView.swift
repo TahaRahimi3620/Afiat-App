@@ -93,7 +93,7 @@ struct TrainView: View {
                 }
 
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
-                    ForEach(store.state.days.indices, id: \.self) { index in
+                    ForEach(0..<store.state.days.count, id: \.self) { index in
                         Button {
                             store.state.selectedDay = index
                             store.state.focusDay = index
@@ -187,7 +187,7 @@ struct TrainView: View {
                     Subtitle(text: "هنوز حرکتی برای این روز نیست. «ویرایش برنامه» و سپس «افزودن حرکت».")
                 }
 
-                ForEach(store.currentDay.exercises.indices, id: \.self) { index in
+                ForEach(0..<store.currentDay.exercises.count, id: \.self) { index in
                     let exercise = store.currentDay.exercises[index]
                     ExerciseRow(
                         exercise: exercise,
@@ -395,6 +395,16 @@ struct ExerciseRow: View {
     @State private var open = false
 
     private var isCardio: Bool { Library.isCardio(exercise.name) }
+
+    private var metaText: String {
+        if isCardio {
+            return "\(FA.digits(FA.repsDefault(exercise.reps))) دقیقه · \(FA.digits(doneCount))/\(FA.digits(sets.count))"
+        }
+        let last = store.lastWeight(exercise.name, before: date) ?? 0
+        return "\(FA.digits(exercise.sets)) ست × \(exercise.reps)"
+            + (last > 0 ? " · قبلی \(FA.edit(last)) kg" : "")
+            + " · \(FA.digits(doneCount))/\(FA.digits(sets.count))"
+    }
     private var sets: [SetEntry] { store.sets(of: exercise, on: date) }
     private var doneCount: Int { sets.filter { $0.done }.count }
     private var allDone: Bool { !sets.isEmpty && doneCount == sets.count }
@@ -424,20 +434,9 @@ struct ExerciseRow: View {
                     .foregroundStyle(pal.text)
                     .fixedSize(horizontal: false, vertical: true)
 
-                if isCardio {
-                    Text("\(FA.digits(FA.repsDefault(exercise.reps))) دقیقه · \(FA.digits(doneCount))/\(FA.digits(sets.count))")
-                        .font(.fa(11))
-                        .foregroundStyle(pal.muted)
-                } else {
-                    let last = store.lastWeight(exercise.name, before: date)
-                    Text(
-                        "\(FA.digits(exercise.sets)) ست × \(exercise.reps)"
-                            + (last > 0 ? " · قبلی \(FA.edit(last)) kg" : "")
-                            + " · \(FA.digits(doneCount))/\(FA.digits(sets.count))"
-                    )
+                Text(metaText)
                     .font(.fa(11))
                     .foregroundStyle(pal.muted)
-                }
 
                 if doneCount > 0 {
                     let kcal = sets.reduce(0) { $0 + store.calories(of: $1, exercise: exercise.name) }
@@ -475,7 +474,7 @@ struct ExerciseRow: View {
                     .padding(.bottom, 4)
             }
 
-            ForEach(sets.indices, id: \.self) { position in
+            ForEach(0..<sets.count, id: \.self) { position in
                 setRow(position, sets[position])
             }
         }
@@ -865,7 +864,7 @@ struct AddExerciseSheet: View {
                 TextField("جستجو یا نام حرکت جدید", text: $query)
                     .inputStyle()
 
-                ForEach(filteredGroups.indices, id: \.self) { groupIndex in
+                ForEach(0..<filteredGroups.count, id: \.self) { groupIndex in
                     let group = filteredGroups[groupIndex]
                     VStack(alignment: .trailing, spacing: 0) {
                         Text(group.title)

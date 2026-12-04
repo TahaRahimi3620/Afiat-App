@@ -485,6 +485,9 @@ struct AppState: Codable {
     var seenVersion = ""
     var onboarded = false
 
+    var editingPlan = false
+    var editingWidgets = false
+
     init() {
         days = Library.defaultPlan
         trainer = Library.trainerPresets
@@ -494,6 +497,7 @@ struct AppState: Codable {
         case profile, goals, days, selectedDay, focusDay, sessions, weights, steps, water, food
         case sleeps, mood, meds, medLog, customFoods, trainer, restDays, showTraining, nudges
         case mode, theme, widgets, hiddenWidgets, wideWidgets, barWeight, seenVersion, onboarded
+        case editingPlan, editingWidgets
     }
 
     init(from decoder: Decoder) throws {
@@ -525,6 +529,8 @@ struct AppState: Codable {
         barWeight = container.value(CodingKeys.barWeight, 20)
         seenVersion = container.value(CodingKeys.seenVersion, "")
         onboarded = container.value(CodingKeys.onboarded, false)
+        editingPlan = false
+        editingWidgets = false
 
         if days.isEmpty { days = Library.defaultPlan }
         if selectedDay >= days.count { selectedDay = 0 }

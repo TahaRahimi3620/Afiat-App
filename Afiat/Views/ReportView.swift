@@ -147,7 +147,7 @@ struct ReportView: View {
 
     private var grid: some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 20), GridItem(.flexible(), spacing: 20)], spacing: 20) {
-            ForEach(cards.indices, id: \.self) { index in
+            ForEach(0..<cards.count, id: \.self) { index in
                 let card = cards[index]
                 VStack(alignment: .trailing, spacing: 8) {
                     Text(card.0)

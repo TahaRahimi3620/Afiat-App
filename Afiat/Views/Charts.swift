@@ -172,7 +172,7 @@ struct BarsChart: View {
 
             if !labels.isEmpty {
                 HStack(spacing: 2) {
-                    ForEach(labels.indices, id: \.self) { index in
+                    ForEach(0..<labels.count, id: \.self) { index in
                         Text(labels[index])
                             .font(.fa(9))
                             .foregroundStyle(pal.muted)

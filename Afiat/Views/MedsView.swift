@@ -135,7 +135,7 @@ struct MedsView: View {
                         .font(.fa(16, bold: true))
                         .foregroundStyle(pal.text)
 
-                    ForEach(store.state.meds.indices, id: \.self) { index in
+                    ForEach(0..<store.state.meds.count, id: \.self) { index in
                         HStack(spacing: 8) {
                             VStack(alignment: .trailing, spacing: 2) {
                                 Text(store.state.meds[index].name)

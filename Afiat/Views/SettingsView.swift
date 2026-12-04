@@ -306,7 +306,7 @@ struct SettingsView: View {
                     .foregroundStyle(pal.muted)
 
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), spacing: 4) {
-                    ForEach(weekdays.indices, id: \.self) { day in
+                    ForEach(0..<weekdays.count, id: \.self) { day in
                         Button {
                             if store.state.restDays.contains(day) {
                                 store.state.restDays.removeAll { $0 == day }

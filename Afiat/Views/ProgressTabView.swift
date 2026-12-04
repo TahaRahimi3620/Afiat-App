@@ -52,7 +52,7 @@ struct ProgressTabView: View {
                     StatBlock(
                         title: "BMI",
                         value: store.bmi.map(FA.one) ?? "—",
-                        detail: store.bmi.map(store.bmiCategory) ?? "قد را در تنظیمات وارد کن"
+                        detail: store.bmi.map { store.bmiCategory($0) } ?? "قد را در تنظیمات وارد کن"
                     )
                     .frame(maxWidth: .infinity)
 
@@ -196,7 +196,7 @@ struct ProgressTabView: View {
                     .font(.fa(16, bold: true))
                     .foregroundStyle(pal.text)
 
-                ForEach(rows.indices, id: \.self) { index in
+                ForEach(0..<rows.count, id: \.self) { index in
                     let title = rows[index].0
                     let now = rows[index].1
                     let inverted = rows[index].2

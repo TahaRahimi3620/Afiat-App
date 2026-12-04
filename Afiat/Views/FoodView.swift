@@ -72,7 +72,7 @@ struct FoodView: View {
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
-                        ForEach(store.state.trainer.indices, id: \.self) { index in
+                        ForEach(0..<store.state.trainer.count, id: \.self) { index in
                             Button {
                                 quickAdd(store.state.trainer[index])
                             } label: {
@@ -405,7 +405,7 @@ struct TrainerPresetsSheet: View {
                     .foregroundStyle(pal.text)
                 Subtitle(text: "می‌توانی غذاها و مقادیر هر وعده را تغییر دهی یا وعده‌ی تازه بسازی.")
 
-                ForEach(drafts.indices, id: \.self) { pairOffset in
+                ForEach(0..<drafts.count, id: \.self) { pairOffset in
                     Card(padding: 12) {
                         VStack(alignment: .trailing, spacing: 8) {
                             HStack {
@@ -437,7 +437,7 @@ struct TrainerPresetsSheet: View {
                             .pickerStyle(.menu)
                             .tint(pal.accent)
 
-                            ForEach(drafts[pairOffset].items.indices, id: \.self) { itemIndex in
+                            ForEach(0..<drafts[pairOffset].items.count, id: \.self) { itemIndex in
                                 HStack(spacing: 8) {
                                     Menu {
                                         ForEach(store.allFoods.prefix(120)) { food in

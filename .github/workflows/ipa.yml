@@ -12,14 +12,11 @@ jobs:
   ipa:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Show Xcode
-        run: |
-          xcode-select -p || true
-          xcodebuild -version || true
+      - uses: actions/checkout@v5
 
       - name: Build for iPhone (unsigned)
+        id: build
+        continue-on-error: true
         env:
           SYMROOT: ${{ github.workspace }}/out/build
           OBJROOT: ${{ github.workspace }}/out/obj
@@ -34,9 +31,20 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build
+            build 2>&1 | tee build.log
+
+      - name: Report the errors
+        if: steps.build.outcome == 'failure'
+        run: |
+          grep -E ": error: " build.log | sed "s|$PWD/||g" | sort -u | head -80 > errors.txt || true
+          echo "--- build errors ---"
+          cat errors.txt
+          echo "### Build errors" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/- /' errors.txt >> "$GITHUB_STEP_SUMMARY"
+          exit 1
 
       - name: Package the IPA
+        if: steps.build.outcome == 'success'
         run: |
           APP="out/build/Release-iphoneos/Afiat.app"
           ls -la "$APP"
@@ -47,6 +55,7 @@ jobs:
           ls -lh Afiat.ipa
 
       - name: Publish the IPA
+        if: steps.build.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -62,7 +71,7 @@ jobs:
           echo "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/Afiat.ipa" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the IPA as an artifact
-        if: always()
+        if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: Afiat-ipa
