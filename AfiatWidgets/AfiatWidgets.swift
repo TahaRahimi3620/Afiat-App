@@ -8,6 +8,7 @@
 import WidgetKit
 import SwiftUI
 import Foundation
+import ActivityKit
 
 // MARK: - Snapshot
 
